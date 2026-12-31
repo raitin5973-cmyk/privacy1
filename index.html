@@ -126,7 +126,7 @@
       <section class="policy" data-lang="ja">
 <h1>プライバシーポリシー</h1>
 <p><strong>最終更新日：2026年12月31日</strong></p>
-<p><strong>今回の主な変更</strong>：食事の写真を AI が読み取る機能「写真から入力」（バージョン1.8.1から、有料プラン「AI Pro」で提供予定）の追加に合わせて、写真の取り扱いに関する記載を加えました。</p>
+<p><strong>今回の主な変更</strong>：有料プラン「AI Pro」の「写真から入力」（食事の写真を AI が読み取る機能）と「音声で入力」（話した内容を AI が練習や試合の記録に分けて入れる機能）の追加に合わせて、写真、声、話した内容の取り扱いに関する記載を加えました。どちらもバージョン1.8.1から提供予定です。</p>
 <p>Athlete Manager（以下「本アプリ」）は、Raiki Tamaki（以下「運営者」）が提供する、陸上競技者向けのトレーニング・栄養・コンディション管理アプリです。本ポリシーは、本アプリが利用者の情報をどのように取得・利用・保管・保護するかを説明します。本アプリを利用することで、利用者は本ポリシーの内容に同意したものとみなされます。</p>
 <hr />
 <h2>1. 運営者情報</h2>
@@ -165,11 +165,12 @@
 <ul>
 <li>トレーニングに添付する写真・動画・PDF</li>
 <li>「写真から入力」（食事の写真を AI が読み取る機能）で、利用者が撮影または選択した食事の写真。読み取りのためだけに使い、運営者は保存しません</li>
+<li>「音声で入力」（話した内容を AI が練習や試合の記録に分けて入れる機能）で、利用者が話した声と、それを文字にしたもの。記録の入力のためだけに使い、運営者は保存しません。入力欄に入った内容は、利用者が保存したときに、トレーニング記録として保管されます</li>
 </ul>
 <p><strong>AI 機能の利用に関する情報</strong></p>
 <ul>
 <li>利用の記録（利用した日時、使った AI の種類、処理したデータの量）</li>
-<li>写真を AI に送ることに同意した日時</li>
+<li>写真や話した内容を AI に送ることに同意した日時</li>
 </ul>
 <p><strong>広告・有料プランに関する情報</strong></p>
 <ul>
@@ -197,6 +198,7 @@
 <li>利用者が登録したデータを保存し、端末間で同期するため</li>
 <li>現在地の天気を表示するため</li>
 <li>食事の写真を AI で読み取り、食事名と栄養素（PFC）を入力欄に入れるため</li>
+<li>利用者が話した内容を文字にし、AI で分けて、練習や試合の記録の入力欄に入れるため</li>
 <li>AI 機能の利用回数の上限と、利用にかかる費用を管理するため</li>
 <li>お問い合わせ・ご要望に対応し、いただいた内容を本アプリの改善に役立てるため</li>
 <li>本アプリ内に広告を表示し、本アプリの運営費（サーバー代など）をまかなうため</li>
@@ -214,17 +216,27 @@
 天気表示のために、現在地の緯度・経度を、運営者のサーバーを経由して OpenWeatherMap に送信します。個人を特定する情報は送信しません。</p>
 <p><strong>Open Food Facts（食品情報の検索）</strong>
 バーコードスキャン機能を利用する際、商品のバーコード番号を Open Food Facts に送信して食品情報を取得します。氏名やメールアドレスなどの個人情報は送信しません。</p>
-<p><strong>Anthropic（Anthropic, PBC：食事の写真の読み取り）</strong>
-有料プラン「AI Pro」の「写真から入力」を利用する際、利用者が撮影または選択した食事の写真を、運営者のサーバー（Supabase）を経由して、米国の Anthropic, PBC が提供する AI「Claude」に送信し、写真から食事名と栄養素（PFC）を推定します。</p>
+<p><strong>Anthropic（Anthropic, PBC：食事の写真の読み取りと、話した内容の振り分け）</strong>
+有料プラン「AI Pro」の「写真から入力」を利用する際、利用者が撮影または選択した食事の写真を、運営者のサーバー（Supabase）を経由して、米国の Anthropic, PBC が提供する AI「Claude」に送信し、写真から食事名と栄養素（PFC）を推定します。「音声で入力」を利用する際は、話した内容を文字にしたものを、同じように「Claude」に送信し、練習や試合の記録の項目に分けます。声そのものは、Anthropic に送信しません。</p>
 <ul>
-<li>写真は、利用者が初回の確認画面で同意し、自分で写真を撮影または選択した場合にだけ送信します。</li>
-<li>写真とあわせて、本アプリの表示言語を送信します。氏名、メールアドレス、ユーザーID、写真に付いている撮影場所の情報は送信しません。</li>
+<li>写真や話した内容は、利用者が初回の確認画面で同意し、自分で写真を撮影または選択した場合、または自分で「音声で入力」を使って話した場合にだけ送信します。</li>
+<li>写真とあわせて、本アプリの表示言語を送信します。本アプリが、氏名、メールアドレス、ユーザーID、写真に付いている撮影場所の情報を付けて送信することはありません。</li>
 <li>写真に写っているものは、そのまま送信されます。人の顔や、名前が書かれたものなど、送りたくないものが写っていない写真をお使いください。</li>
-<li>運営者は、送信された写真を保存しません。また、広告、統計、研究など、読み取り以外の目的には使いません。</li>
-<li>Anthropic の規約により、送信された写真が AI の学習に使われることはありません。</li>
-<li>Anthropic に送信された写真と読み取り結果は、同社の定めにより、原則として30日以内に自動で削除されます。ただし、同社の利用規定に違反する疑いがあると判定された場合は、写真と読み取り結果が最長2年間、判定の記録が最長7年間保管されることがあります。法令で必要な場合は、その期間保管されることがあります。</li>
+<li>話した内容は、そのまま文字になって送信されます。人の名前など、送りたくないことは話さないでください。</li>
+<li>運営者は、送信された写真と、話した内容を文字にしたものを保存しません（入力欄に入った内容を利用者が保存した場合は、その記録を保管します）。また、広告、統計、研究など、記録の入力以外の目的には使いません。</li>
+<li>Anthropic の規約により、送信された写真や文字が AI の学習に使われることはありません。</li>
+<li>Anthropic に送信された写真や文字と、その結果は、同社の定めにより、原則として30日以内に自動で削除されます。ただし、同社の利用規定に違反する疑いがあると判定された場合は、写真や文字とその結果が最長2年間、判定の記録が最長7年間保管されることがあります。法令で必要な場合は、その期間保管されることがあります。</li>
 </ul>
 <p>Anthropic での保管期間について、くわしくは<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">同社の説明（英語）</a>をご覧ください。</p>
+<p><strong>Apple（音声認識：声を文字にする処理）</strong>
+「音声で入力」を利用する際、iPhone の音声認識の機能を使って、利用者の声を文字にします。声は、文字にするために Apple に送信されます。</p>
+<ul>
+<li>声は、利用者が初回の確認画面で同意し、iPhone の確認画面でマイクと音声認識を許可したうえで、「音声で入力」を使って話している間だけ送信します。</li>
+<li>本アプリが、氏名、メールアドレス、ユーザーIDを声に付けて Apple に渡すことはありません。</li>
+<li>運営者は、声を録音して保存することも、声を受け取ることもありません。</li>
+<li>マイクと音声認識の許可は、iPhone の「設定」→「プライバシーとセキュリティ」→「マイク」「音声認識」から、いつでも変更できます。</li>
+</ul>
+<p>Apple に送信された声は、Apple の定めに従って取り扱われます。くわしくは<a href="https://www.apple.com/legal/privacy/data/ja/ask-siri-dictation/">Apple の説明</a>をご覧ください。</p>
 <p><strong>Google フォーム（Google LLC：お問い合わせの受付）</strong>
 本アプリ内の「ご要望・お問い合わせ」は、Google フォームを開きます。フォームに入力した内容は Google のサーバーに保管され、運営者が確認します。</p>
 <p><strong>Google AdMob（Google LLC：広告の配信）</strong>
@@ -244,9 +256,9 @@
 <hr />
 <h2>6. データの保管場所と国際的なデータ移転</h2>
 <p>利用者の主たるデータ（アカウント情報、プロフィール情報、健康・フィットネス情報、AI 機能の利用に関する情報、トレーニングに添付した写真・動画・PDF）は、Supabase の東京リージョン（日本国内）のサーバーに保管されます。</p>
-<p>ただし、本アプリが利用する一部の外部サービス（Apple／Google による認証、OpenWeatherMap による天気情報の取得、Google フォームによるお問い合わせの受付など）は、日本国外で運営・処理される場合があります。これらのサービスを利用する際、関連する情報が国外のサーバーで処理されることがあります。各サービスは、それぞれの定めるプライバシーポリシーおよび適用される法令に従って情報を取り扱います。</p>
+<p>ただし、本アプリが利用する一部の外部サービス（Apple／Google による認証、Apple による音声認識、OpenWeatherMap による天気情報の取得、Google フォームによるお問い合わせの受付など）は、日本国外で運営・処理される場合があります。これらのサービスを利用する際、関連する情報が国外のサーバーで処理されることがあります。各サービスは、それぞれの定めるプライバシーポリシーおよび適用される法令に従って情報を取り扱います。</p>
 <p>広告の配信（Google AdMob）と有料プランの管理（RevenueCat）に関する情報は、主に米国のサーバーで処理されます。</p>
-<p>「写真から入力」で送信された写真と読み取り結果は、Anthropic の米国のサーバーに保管されます（期間は「5. 第三者サービスへの情報提供」のとおりです）。読み取りの処理は、米国以外の国のサーバーで行われることもあります。</p>
+<p>「写真から入力」で送信された写真、「音声で入力」で送信された文字と、それぞれの結果は、Anthropic の米国のサーバーに保管されます（期間は「5. 第三者サービスへの情報提供」のとおりです）。AI の処理は、米国以外の国のサーバーで行われることもあります。</p>
 <hr />
 <h2>7. チーム機能における情報共有</h2>
 <p>本アプリには、コーチや指導者が選手の記録を確認できる「チーム機能」があります。この機能を利用する場合に限り、利用者の一部の情報が同じチームの他の利用者に共有されます。チーム機能を利用しない場合、利用者の情報が他の利用者に共有されることはありません。</p>
@@ -296,7 +308,7 @@
 <li><strong>削除（退会）</strong>：本アプリのプロフィール画面にある「退会する」機能から、アカウントと関連するすべてのデータ（記録、写真・動画、プロフィール情報など）を完全に削除できます。削除後、データを復元することはできません。</li>
 <li><strong>書き出し（バックアップ）・復元</strong>：「その他」タブの「データの管理」から、プロフィール・トレーニング・食事・コンディション・体重などの記録をファイル（JSON形式）に書き出せます。写真・動画・PDFは含まれません。書き出したファイルは、端末の共有機能を使って、利用者が選んだ保存先・送り先に保存されます。運営者に送られることはありません。ファイルには健康・フィットネス情報が含まれるため、保存先・送り先の管理は利用者ご自身で行ってください。書き出したファイルの写しは、端末内の本アプリの保存領域にも残り、退会しても削除されません。書き出したファイルから、ログイン中のアカウントに記録を戻すこともできます。</li>
 <li><strong>トラッキング・広告の設定</strong>：トラッキングの許可は、iPhone の「設定」→「プライバシーとセキュリティ」→「トラッキング」から、いつでも変更できます。広告を表示したくない場合は、有料プラン（「広告なし」または「AI Pro」）をご利用ください。</li>
-<li><strong>AI への写真の送信</strong>：「写真から入力」を使わなければ、写真が AI に送信されることはありません。送信への同意を取り消したい場合は、お問い合わせ先までご連絡ください。取り消したあとも、ほかの機能はこれまでどおり利用できます。</li>
+<li><strong>写真、声、話した内容の送信</strong>：「写真から入力」を使わなければ写真が、「音声で入力」を使わなければ声や話した内容が、AI や Apple の音声認識に送信されることはありません。送信への同意を取り消したい場合は、お問い合わせ先までご連絡ください。取り消したあとも、ほかの機能はこれまでどおり利用できます。</li>
 <li><strong>有料プランの解約</strong>：有料プランは、App Store のアカウント設定からいつでも解約できます。本アプリを退会しても有料プランは自動では解約されないため、先に解約してください。</li>
 <li><strong>開示などのご請求</strong>：保有個人データの利用目的の通知、開示、訂正・追加・削除、利用停止・消去、第三者への提供の停止、および第三者提供記録の開示のご請求は、「15. お問い合わせ」のメールアドレスで受け付けます。ご本人であることを確認したうえで、法令に従い遅滞なく対応します。</li>
 </ul>
@@ -305,7 +317,7 @@
 <h2>11. 年齢制限と未成年の利用について</h2>
 <p>本アプリは、健康・フィットネスに関する情報を取り扱う性質上、<strong>13歳未満の方は利用できません。</strong> 13歳未満の方は、本アプリへの登録および利用を行わないでください。</p>
 <p>13歳以上の未成年（中学生・高校生を含む）の利用者が本アプリを利用する場合は、保護者の同意のもとで利用してください。</p>
-<p>未成年の利用者が「写真から入力」を利用する場合は、選んだ写真が Anthropic に送信されることについても、保護者の同意を得てください。</p>
+<p>未成年の利用者が「写真から入力」や「音声で入力」を利用する場合は、選んだ写真や話した内容が Anthropic に、声が Apple に送信されることについても、保護者の同意を得てください。</p>
 <p>運営者は、子どもの保護と個人情報の保護に関して適用される法令に従い、未成年の利用者の情報を取り扱います。</p>
 <p>運営者は、児童の性的搾取・虐待につながるコンテンツ（CSAE）を一切許容しません。</p>
 <p>万一、13歳未満の方の情報が登録されていることが判明した場合、運営者は当該情報を速やかに削除します。保護者の方が、お子様に関する情報の削除をご希望の場合は、お問い合わせ先までご連絡ください。</p>
@@ -313,7 +325,7 @@
 <h2>12. データの保管期間</h2>
 <p>利用者のデータは、アカウントが有効である限り保管されます。利用者が退会（アカウント削除）を行った場合、データは速やかに削除されます。</p>
 <p>お問い合わせ（フォーム・メール）の内容と、2026年12月8日までの新規登録時に送った歓迎メールの記録（宛先のメールアドレスを含みます）は、アカウントとは別に保管しているため、退会しても自動では削除されません。削除をご希望の場合は、お問い合わせ先までご連絡ください。</p>
-<p>「写真から入力」で送信した写真は、運営者のもとには残りません。Anthropic での保管期間は「5. 第三者サービスへの情報提供」のとおりです。退会しても、Anthropic での削除が早まることはありません。</p>
+<p>「写真から入力」で送信した写真と、「音声で入力」で送信した声や文字は、運営者のもとには残りません。Anthropic での保管期間は「5. 第三者サービスへの情報提供」のとおりで、Apple での取り扱いは Apple の定めによります。退会しても、Anthropic や Apple での削除が早まることはありません。</p>
 <p>有料プランの購入記録は、Apple と RevenueCat がそれぞれの定めに従って保管します。退会しても RevenueCat 上の購入記録は自動では削除されません。削除をご希望の場合は、お問い合わせ先までご連絡ください。</p>
 <hr />
 <h2>13. 本ポリシーの変更</h2>
@@ -334,7 +346,7 @@
       <section class="policy" data-lang="en">
 <h1>Privacy Policy</h1>
 <p><strong>Last updated: December 31, 2026</strong></p>
-<p><strong>Main changes in this update</strong>: We added descriptions of how photos are handled, in line with the addition of "Fill in from a Photo," a feature in which AI reads a photo of your meal (planned to be available from version 1.8.1 with the "AI Pro" paid plan).</p>
+<p><strong>Main changes in this update</strong>: We added descriptions of how photos, your voice, and what you say are handled, in line with the addition of two features to the "AI Pro" paid plan: "Fill in from a Photo," in which AI reads a photo of your meal, and "Fill in by Voice," in which AI sorts what you say into your training or competition log. Both are planned to be available from version 1.8.1.</p>
 <p>Athlete Manager (the "App") is a training, nutrition, and condition management app for track and field athletes, provided by Raiki Tamaki (the "Operator"). This policy explains how the App collects, uses, stores, and protects your information. By using the App, you are deemed to have agreed to the contents of this policy.</p>
 <hr />
 <h2>1. Operator Information</h2>
@@ -373,11 +385,12 @@
 <ul>
 <li>Photos, videos, and PDFs attached to training</li>
 <li>Meal photos that you take or choose for "Fill in from a Photo" (a feature in which AI reads a photo of your meal). They are used only for AI to read them and are not stored by the Operator</li>
+<li>Your voice and the text of what you say when you use "Fill in by Voice" (a feature in which AI sorts what you say into your training or competition log). They are used only to fill in your log and are not stored by the Operator. What is entered in the input fields is stored as a training record when you save it</li>
 </ul>
 <p><strong>Information About Your Use of AI Features</strong></p>
 <ul>
 <li>Usage records (date and time of use, the type of AI used, and the amount of data processed)</li>
-<li>The date and time you agreed to send photos to AI</li>
+<li>The date and time you agreed to send photos and what you say to AI</li>
 </ul>
 <p><strong>Advertising and Paid Plan Information</strong></p>
 <ul>
@@ -405,6 +418,7 @@
 <li>To save the data you register and synchronize it across devices</li>
 <li>To display the weather for your current location</li>
 <li>To have AI read your meal photos and fill in the meal name and nutrients (PFC)</li>
+<li>To turn what you say into text and have AI sort it into the input fields of your training or competition log</li>
 <li>To manage the usage limit and the cost of AI features</li>
 <li>To respond to inquiries and requests, and to use the feedback we receive to improve the App</li>
 <li>To show ads in the App and cover its operating costs (such as server costs)</li>
@@ -422,17 +436,27 @@ If you choose these sign-in methods, the App uses each company's service for aut
 To display the weather, the App sends the latitude and longitude of your current location to OpenWeatherMap, via the Operator's server. No personally identifying information is sent.</p>
 <p><strong>Open Food Facts (food information search)</strong>
 When you use the barcode scanning feature, the App sends the product's barcode number to Open Food Facts to retrieve food information. Personal information such as your name or email address is not sent.</p>
-<p><strong>Anthropic (Anthropic, PBC: reading meal photos)</strong>
-When you use "Fill in from a Photo" in the "AI Pro" paid plan, the App sends the meal photo you take or choose, via the Operator's server (Supabase), to "Claude," an AI provided by Anthropic, PBC in the United States, to identify the meal and estimate its nutrients (PFC).</p>
+<p><strong>Anthropic (Anthropic, PBC: reading meal photos and sorting what you say)</strong>
+When you use "Fill in from a Photo" in the "AI Pro" paid plan, the App sends the meal photo you take or choose, via the Operator's server (Supabase), to "Claude," an AI provided by Anthropic, PBC in the United States, to identify the meal and estimate its nutrients (PFC). When you use "Fill in by Voice," the App sends the text of what you say to "Claude" in the same way, to sort it into the items of your training or competition log. Your voice itself is not sent to Anthropic.</p>
 <ul>
-<li>A photo is sent only if you have agreed on the confirmation screen shown the first time and have taken or chosen the photo yourself.</li>
-<li>The display language of the App is sent together with the photo. Your name, email address, user ID, and the location information attached to the photo are not sent.</li>
+<li>Photos and what you say are sent only if you have agreed on the confirmation screen shown the first time, and have taken or chosen the photo yourself or have used "Fill in by Voice" yourself.</li>
+<li>The display language of the App is sent together with the photo. The App does not attach your name, email address, user ID, or the location information of the photo to what it sends.</li>
 <li>Whatever appears in the photo is sent as it is. Please use photos that do not show anything you do not want to send, such as people's faces or items with names on them.</li>
-<li>The Operator does not store the photos sent, and does not use them for advertising, statistics, research, or any other purpose besides having AI read them.</li>
-<li>Under Anthropic's terms, the photos sent are not used to train AI.</li>
-<li>Under Anthropic's policy, the photos sent to Anthropic and the results are, in principle, automatically deleted within 30 days. However, if they are flagged as possibly violating Anthropic's usage policy, the photos and results may be kept for up to 2 years, and the records of that assessment for up to 7 years. Where required by law, they may be kept for the period required.</li>
+<li>What you say is turned into text and sent as it is. Please do not say anything you do not want to send, such as people's names.</li>
+<li>The Operator does not store the photos sent or the text of what you say (if you save what was entered in the input fields, that record is stored). The Operator does not use them for advertising, statistics, research, or any other purpose besides filling in your log.</li>
+<li>Under Anthropic's terms, the photos and text sent are not used to train AI.</li>
+<li>Under Anthropic's policy, the photos and text sent to Anthropic and the results are, in principle, automatically deleted within 30 days. However, if they are flagged as possibly violating Anthropic's usage policy, the photos, text, and results may be kept for up to 2 years, and the records of that assessment for up to 7 years. Where required by law, they may be kept for the period required.</li>
 </ul>
 <p>For details on how long Anthropic keeps data, see <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic's explanation</a>.</p>
+<p><strong>Apple (speech recognition: turning your voice into text)</strong>
+When you use "Fill in by Voice," the App uses the speech recognition feature of iPhone to turn your voice into text. Your voice is sent to Apple for this purpose.</p>
+<ul>
+<li>Your voice is sent only while you are speaking with "Fill in by Voice," after you have agreed on the confirmation screen shown the first time and allowed the microphone and speech recognition on the iPhone confirmation screens.</li>
+<li>The App does not attach your name, email address, or user ID to your voice when passing it to Apple.</li>
+<li>The Operator does not record or store your voice, and does not receive it.</li>
+<li>You can change the microphone and speech recognition permissions at any time in the iPhone Settings app under "Privacy &amp; Security" &gt; "Microphone" and "Speech Recognition."</li>
+</ul>
+<p>Your voice sent to Apple is handled in accordance with Apple's policies. For details, see <a href="https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/">Apple's explanation</a>.</p>
 <p><strong>Google Forms (Google LLC: receiving inquiries)</strong>
 "Feedback &amp; Support" in the App opens a Google Form. The content you enter in the form is stored on Google's servers and reviewed by the Operator.</p>
 <p><strong>Google AdMob (Google LLC: ad delivery)</strong>
@@ -452,9 +476,9 @@ Purchases, payments, and cancellations of paid plans are handled through Apple's
 <hr />
 <h2>6. Data Storage Location and International Data Transfers</h2>
 <p>Your primary data (account information, profile information, health and fitness information, information about your use of AI features, and photos, videos, and PDFs attached to training) is stored on Supabase servers in the Tokyo region (within Japan).</p>
-<p>However, some external services used by the App (such as authentication via Apple/Google, weather information retrieval via OpenWeatherMap, and receiving inquiries via Google Forms) may be operated or processed outside Japan. When using these services, related information may be processed on servers outside Japan. Each service handles information in accordance with its own privacy policy and applicable laws.</p>
+<p>However, some external services used by the App (such as authentication via Apple/Google, speech recognition by Apple, weather information retrieval via OpenWeatherMap, and receiving inquiries via Google Forms) may be operated or processed outside Japan. When using these services, related information may be processed on servers outside Japan. Each service handles information in accordance with its own privacy policy and applicable laws.</p>
 <p>Information related to ad delivery (Google AdMob) and paid plan management (RevenueCat) is processed mainly on servers in the United States.</p>
-<p>Photos sent with "Fill in from a Photo" and the results are stored on Anthropic's servers in the United States (for the period described in "5. Provision of Information to Third-Party Services"). The reading itself may also be processed on servers in countries other than the United States.</p>
+<p>Photos sent with "Fill in from a Photo," text sent with "Fill in by Voice," and their results are stored on Anthropic's servers in the United States (for the period described in "5. Provision of Information to Third-Party Services"). The AI processing itself may also take place on servers in countries other than the United States.</p>
 <hr />
 <h2>7. Information Sharing in the Team Feature</h2>
 <p>The App has a "team feature" that lets a coach or instructor view an athlete's records. Only when you use this feature, some of your information is shared with other users in the same team. If you do not use the team feature, none of your information is shared with other users.</p>
@@ -504,7 +528,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <li><strong>Deletion (account withdrawal)</strong>: Using the "Delete account" feature on the App's profile screen, you can completely delete your account and all related data (records, photos and videos, profile information, etc.). After deletion, data cannot be restored.</li>
 <li><strong>Export (backup) and restore</strong>: From "Data Management" on the "More" tab, you can export records such as your profile, training, meals, condition, and weight to a file (JSON format). Photos, videos, and PDFs are not included. The exported file is saved to the location or recipient you choose, using your device's share feature. It is not sent to the Operator. Because the file contains health and fitness information, please manage where you save or send it yourself. A copy of the exported file also remains in the App's storage area on your device and is not deleted when you delete your account. You can also restore records from an exported file to the account you are signed in to.</li>
 <li><strong>Tracking and ad settings</strong>: You can change the tracking permission at any time in the iPhone Settings app under "Privacy &amp; Security" &gt; "Tracking." If you do not want to see ads, please use a paid plan ("Ad-free" or "AI Pro").</li>
-<li><strong>Sending photos to AI</strong>: Unless you use "Fill in from a Photo," no photos are sent to AI. If you would like to withdraw your consent to sending photos, please contact us at the contact address. After you withdraw it, you can continue to use the other features as before.</li>
+<li><strong>Sending photos, your voice, and what you say</strong>: Unless you use "Fill in from a Photo," no photos are sent to AI, and unless you use "Fill in by Voice," neither your voice nor what you say is sent to Apple's speech recognition or to AI. If you would like to withdraw your consent to sending them, please contact us at the contact address. After you withdraw it, you can continue to use the other features as before.</li>
 <li><strong>Canceling a paid plan</strong>: You can cancel a paid plan at any time in your App Store account settings. Deleting your account in the App does not cancel a paid plan automatically, so please cancel it first.</li>
 <li><strong>Requests for disclosure, etc.</strong>: Requests for notification of the purposes of use, disclosure, correction, addition, or deletion, suspension of use or erasure, or suspension of provision to third parties of your retained personal data, and requests for disclosure of records of provision to third parties, are accepted at the email address in "15. Contact." After confirming that the request comes from you, we will respond without delay in accordance with applicable laws.</li>
 </ul>
@@ -513,7 +537,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <h2>11. Age Restriction and Use by Minors</h2>
 <p>Due to the nature of handling health and fitness information, <strong>persons under the age of 13 may not use the App.</strong> Persons under the age of 13 must not register for or use the App.</p>
 <p>Minors aged 13 or older (including junior high and high school students) should use the App with the consent of a parent or guardian.</p>
-<p>Minors who use "Fill in from a Photo" should also obtain the consent of a parent or guardian to the photos they choose being sent to Anthropic.</p>
+<p>Minors who use "Fill in from a Photo" or "Fill in by Voice" should also obtain the consent of a parent or guardian to the photos they choose and what they say being sent to Anthropic, and to their voice being sent to Apple.</p>
 <p>The Operator handles the information of minors in accordance with applicable laws on the protection of children and personal information.</p>
 <p>The Operator does not tolerate any content that leads to child sexual abuse or exploitation (CSAE).</p>
 <p>If it is discovered that information of a person under the age of 13 has been registered, the Operator will promptly delete such information. If a parent or guardian wishes to delete information about their child, please contact us at the contact address.</p>
@@ -521,7 +545,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <h2>12. Data Retention Period</h2>
 <p>Your data is retained for as long as your account is active. If you withdraw (delete your account), your data will be promptly deleted.</p>
 <p>The content of inquiries (via the form or email) and the record of the welcome email sent at sign-up on or before December 8, 2026 (including the recipient email address) are stored separately from your account, so they are not automatically deleted when you delete your account. If you would like them deleted, please contact us at the contact address.</p>
-<p>Photos sent with "Fill in from a Photo" are not kept by the Operator. The period for which Anthropic keeps them is described in "5. Provision of Information to Third-Party Services." Deleting your account does not make Anthropic delete them sooner.</p>
+<p>Photos sent with "Fill in from a Photo," and the voice and text sent with "Fill in by Voice," are not kept by the Operator. The period for which Anthropic keeps photos and text is described in "5. Provision of Information to Third-Party Services," and the handling of your voice by Apple is subject to Apple's policies. Deleting your account does not make Anthropic or Apple delete them sooner.</p>
 <p>Purchase records of paid plans are retained by Apple and RevenueCat in accordance with their own policies. Purchase records held by RevenueCat are not deleted automatically when you delete your account. If you would like them deleted, please contact us.</p>
 <hr />
 <h2>13. Changes to This Policy</h2>
@@ -542,7 +566,7 @@ If you leave a team, or are removed from a team by the administrator, no further
       <section class="policy" data-lang="ko">
 <h1>개인정보 처리방침</h1>
 <p><strong>최종 업데이트: 2026년 12월 31일</strong></p>
-<p><strong>이번 주요 변경 사항</strong>: 식사 사진을 AI가 읽는 기능 "사진으로 입력"(버전 1.8.1부터 유료 플랜 "AI Pro"에서 제공 예정)의 추가에 맞추어, 사진 취급에 관한 내용을 추가했습니다.</p>
+<p><strong>이번 주요 변경 사항</strong>: 유료 플랜 "AI Pro"에 "사진으로 입력"(식사 사진을 AI가 읽는 기능)과 "음성으로 입력"(말한 내용을 AI가 훈련이나 경기 기록에 나누어 넣는 기능)이 추가되는 것에 맞추어, 사진, 목소리, 말한 내용의 취급에 관한 내용을 추가했습니다. 두 기능 모두 버전 1.8.1부터 제공할 예정입니다.</p>
 <p>Athlete Manager(이하 "본 앱")는 Raiki Tamaki(이하 "운영자")이 제공하는 육상 선수를 위한 트레이닝·영양·컨디션 관리 앱입니다. 본 방침은 본 앱이 이용자의 정보를 어떻게 수집·이용·보관·보호하는지 설명합니다. 본 앱을 이용함으로써 이용자는 본 방침의 내용에 동의한 것으로 간주됩니다.</p>
 <hr />
 <h2>1. 운영자 정보</h2>
@@ -581,11 +605,12 @@ If you leave a team, or are removed from a team by the administrator, no further
 <ul>
 <li>트레이닝에 첨부하는 사진·동영상·PDF</li>
 <li>"사진으로 입력"(식사 사진을 AI가 읽는 기능)에서 이용자가 촬영하거나 선택한 식사 사진. 읽기 위해서만 사용하며, 운영자는 보관하지 않습니다</li>
+<li>"음성으로 입력"(말한 내용을 AI가 훈련이나 경기 기록에 나누어 넣는 기능)에서 이용자가 말한 목소리와 이를 글자로 바꾼 것. 기록 입력을 위해서만 사용하며, 운영자는 보관하지 않습니다. 입력란에 들어간 내용은 이용자가 저장했을 때 트레이닝 기록으로 보관됩니다</li>
 </ul>
 <p><strong>AI 기능 이용에 관한 정보</strong></p>
 <ul>
 <li>이용 기록(이용한 일시, 사용한 AI의 종류, 처리한 데이터의 양)</li>
-<li>사진을 AI로 전송하는 것에 동의한 일시</li>
+<li>사진이나 말한 내용을 AI로 전송하는 것에 동의한 일시</li>
 </ul>
 <p><strong>광고·유료 플랜에 관한 정보</strong></p>
 <ul>
@@ -613,6 +638,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <li>이용자가 등록한 데이터를 저장하고 기기 간에 동기화하기 위해</li>
 <li>현재 위치의 날씨를 표시하기 위해</li>
 <li>식사 사진을 AI로 읽어 음식 이름과 영양소(PFC)를 입력란에 넣기 위해</li>
+<li>이용자가 말한 내용을 글자로 바꾸고 AI로 나누어, 훈련이나 경기 기록의 입력란에 넣기 위해</li>
 <li>AI 기능의 이용 횟수 한도와 이용에 드는 비용을 관리하기 위해</li>
 <li>문의·요청에 대응하고, 보내 주신 내용을 본 앱의 개선에 활용하기 위해</li>
 <li>본 앱 내에 광고를 표시하여 본 앱의 운영비(서버 비용 등)를 충당하기 위해</li>
@@ -630,17 +656,27 @@ If you leave a team, or are removed from a team by the administrator, no further
 날씨 표시를 위해 현재 위치의 위도·경도를 운영자의 서버를 경유하여 OpenWeatherMap으로 전송합니다. 개인을 특정하는 정보는 전송하지 않습니다.</p>
 <p><strong>Open Food Facts(식품 정보 검색)</strong>
 바코드 스캔 기능을 이용할 때, 상품의 바코드 번호를 Open Food Facts로 전송하여 식품 정보를 가져옵니다. 이름이나 이메일 주소 등의 개인정보는 전송하지 않습니다.</p>
-<p><strong>Anthropic(Anthropic, PBC: 식사 사진 읽기)</strong>
-유료 플랜 "AI Pro"의 "사진으로 입력"을 이용할 때, 이용자가 촬영하거나 선택한 식사 사진을 운영자의 서버(Supabase)를 거쳐 미국의 Anthropic, PBC가 제공하는 AI "Claude"로 전송하여 음식 이름과 영양소(PFC)를 추정합니다.</p>
+<p><strong>Anthropic(Anthropic, PBC: 식사 사진 읽기와 말한 내용의 분류)</strong>
+유료 플랜 "AI Pro"의 "사진으로 입력"을 이용할 때, 이용자가 촬영하거나 선택한 식사 사진을 운영자의 서버(Supabase)를 거쳐 미국의 Anthropic, PBC가 제공하는 AI "Claude"로 전송하여 음식 이름과 영양소(PFC)를 추정합니다. "음성으로 입력"을 이용할 때는 말한 내용을 글자로 바꾼 것을 같은 방법으로 "Claude"로 전송하여 훈련이나 경기 기록의 항목별로 나눕니다. 목소리 자체는 Anthropic으로 전송하지 않습니다.</p>
 <ul>
-<li>사진은 이용자가 처음 이용할 때 표시되는 확인 화면에서 동의하고, 직접 사진을 촬영하거나 선택한 경우에만 전송합니다.</li>
-<li>사진과 함께 본 앱의 표시 언어를 전송합니다. 이름, 이메일 주소, 사용자 ID, 사진에 포함된 촬영 위치 정보는 전송하지 않습니다.</li>
+<li>사진과 말한 내용은 이용자가 처음 이용할 때 표시되는 확인 화면에서 동의하고, 직접 사진을 촬영하거나 선택한 경우 또는 직접 "음성으로 입력"을 사용해 말한 경우에만 전송합니다.</li>
+<li>사진과 함께 본 앱의 표시 언어를 전송합니다. 본 앱이 이름, 이메일 주소, 사용자 ID, 사진에 포함된 촬영 위치 정보를 붙여서 전송하는 일은 없습니다.</li>
 <li>사진에 찍힌 것은 그대로 전송됩니다. 사람의 얼굴, 이름이 적힌 물건 등 전송하고 싶지 않은 것이 찍히지 않은 사진을 사용해 주십시오.</li>
-<li>운영자는 전송된 사진을 보관하지 않습니다. 또한 광고, 통계, 연구 등 읽기 이외의 목적으로 이용하지 않습니다.</li>
-<li>Anthropic의 약관에 따라, 전송된 사진이 AI 학습에 사용되는 일은 없습니다.</li>
-<li>Anthropic으로 전송된 사진과 읽기 결과는 Anthropic의 규정에 따라 원칙적으로 30일 이내에 자동으로 삭제됩니다. 다만, Anthropic의 이용 규정을 위반한 것으로 의심된다고 판정된 경우에는 사진과 읽기 결과가 최장 2년간, 판정 기록이 최장 7년간 보관될 수 있습니다. 법령상 필요한 경우에는 그 기간 동안 보관될 수 있습니다.</li>
+<li>말한 내용은 그대로 글자로 바뀌어 전송됩니다. 다른 사람의 이름 등 전송하고 싶지 않은 것은 말하지 마십시오.</li>
+<li>운영자는 전송된 사진과 말한 내용을 글자로 바꾼 것을 보관하지 않습니다(입력란에 들어간 내용을 이용자가 저장한 경우에는 그 기록을 보관합니다). 또한 광고, 통계, 연구 등 기록 입력 이외의 목적으로 이용하지 않습니다.</li>
+<li>Anthropic의 약관에 따라, 전송된 사진이나 글자가 AI 학습에 사용되는 일은 없습니다.</li>
+<li>Anthropic으로 전송된 사진이나 글자와 그 결과는 Anthropic의 규정에 따라 원칙적으로 30일 이내에 자동으로 삭제됩니다. 다만, Anthropic의 이용 규정을 위반한 것으로 의심된다고 판정된 경우에는 사진이나 글자와 그 결과가 최장 2년간, 판정 기록이 최장 7년간 보관될 수 있습니다. 법령상 필요한 경우에는 그 기간 동안 보관될 수 있습니다.</li>
 </ul>
 <p>Anthropic에서의 보관 기간에 대한 자세한 내용은 <a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">Anthropic의 설명(영어)</a>을 참조해 주십시오.</p>
+<p><strong>Apple(음성 인식: 목소리를 글자로 바꾸는 처리)</strong>
+"음성으로 입력"을 이용할 때, iPhone의 음성 인식 기능을 사용해 이용자의 목소리를 글자로 바꿉니다. 목소리는 글자로 바꾸기 위해 Apple로 전송됩니다.</p>
+<ul>
+<li>목소리는 이용자가 처음 이용할 때 표시되는 확인 화면에서 동의하고 iPhone 확인 화면에서 마이크와 음성 인식을 허용한 후, "음성으로 입력"을 사용해 말하는 동안에만 전송합니다.</li>
+<li>본 앱이 이름, 이메일 주소, 사용자 ID를 목소리에 붙여서 Apple에 전달하는 일은 없습니다.</li>
+<li>운영자는 목소리를 녹음해 보관하지 않으며, 목소리를 받지도 않습니다.</li>
+<li>마이크와 음성 인식의 허용 여부는 iPhone의 "설정" → "개인정보 보호 및 보안" → "마이크", "음성 인식"에서 언제든지 변경할 수 있습니다.</li>
+</ul>
+<p>Apple로 전송된 목소리는 Apple의 규정에 따라 취급됩니다. 자세한 내용은 <a href="https://www.apple.com/legal/privacy/data/ko/ask-siri-dictation/">Apple의 설명</a>을 참조해 주십시오.</p>
 <p><strong>Google 설문지(Google Forms)(Google LLC: 문의 접수)</strong>
 본 앱 내의 "문의 및 요청"은 Google 설문지를 엽니다. 설문지에 입력한 내용은 Google 서버에 보관되며, 운영자가 확인합니다.</p>
 <p><strong>Google AdMob(Google LLC: 광고 게재)</strong>
@@ -660,9 +696,9 @@ If you leave a team, or are removed from a team by the administrator, no further
 <hr />
 <h2>6. 데이터 보관 장소와 국제적 데이터 이전</h2>
 <p>이용자의 주요 데이터(계정 정보, 프로필 정보, 건강·피트니스 정보, AI 기능 이용에 관한 정보, 트레이닝에 첨부한 사진·동영상·PDF)는 Supabase의 도쿄 리전(일본 국내) 서버에 보관됩니다.</p>
-<p>다만, 본 앱이 이용하는 일부 외부 서비스(Apple/Google에 의한 인증, OpenWeatherMap에 의한 날씨 정보 취득, Google 설문지에 의한 문의 접수 등)는 일본 국외에서 운영·처리되는 경우가 있습니다. 이러한 서비스를 이용할 때, 관련 정보가 국외 서버에서 처리될 수 있습니다. 각 서비스는 각자가 정한 개인정보 처리방침 및 적용되는 법령에 따라 정보를 취급합니다.</p>
+<p>다만, 본 앱이 이용하는 일부 외부 서비스(Apple/Google에 의한 인증, Apple에 의한 음성 인식, OpenWeatherMap에 의한 날씨 정보 취득, Google 설문지에 의한 문의 접수 등)는 일본 국외에서 운영·처리되는 경우가 있습니다. 이러한 서비스를 이용할 때, 관련 정보가 국외 서버에서 처리될 수 있습니다. 각 서비스는 각자가 정한 개인정보 처리방침 및 적용되는 법령에 따라 정보를 취급합니다.</p>
 <p>광고 게재(Google AdMob)와 유료 플랜 관리(RevenueCat)에 관한 정보는 주로 미국의 서버에서 처리됩니다.</p>
-<p>"사진으로 입력"에서 전송된 사진과 읽기 결과는 Anthropic의 미국 서버에 보관됩니다(기간은 "5. 제3자 서비스로의 정보 제공"과 같습니다). 읽기 처리는 미국 이외 국가의 서버에서 이루어질 수도 있습니다.</p>
+<p>"사진으로 입력"에서 전송된 사진, "음성으로 입력"에서 전송된 글자와 각각의 결과는 Anthropic의 미국 서버에 보관됩니다(기간은 "5. 제3자 서비스로의 정보 제공"과 같습니다). AI 처리는 미국 이외 국가의 서버에서 이루어질 수도 있습니다.</p>
 <hr />
 <h2>7. 팀 기능에서의 정보 공유</h2>
 <p>본 앱에는 코치나 지도자가 선수의 기록을 확인할 수 있는 "팀 기능"이 있습니다. 이 기능을 이용하는 경우에 한해, 이용자의 일부 정보가 같은 팀의 다른 이용자에게 공유됩니다. 팀 기능을 이용하지 않는 경우, 이용자의 정보가 다른 이용자에게 공유되는 일은 없습니다.</p>
@@ -712,7 +748,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <li><strong>삭제(탈퇴)</strong>: 본 앱의 프로필 화면에 있는 "탈퇴하기" 기능을 통해 계정과 관련된 모든 데이터(기록, 사진·동영상, 프로필 정보 등)를 완전히 삭제할 수 있습니다. 삭제 후에는 데이터를 복원할 수 없습니다.</li>
 <li><strong>내보내기(백업)·복원</strong>: "더보기" 탭의 "데이터 관리"에서 프로필·트레이닝·식사·컨디션·체중 등의 기록을 파일(JSON 형식)로 내보낼 수 있습니다. 사진·동영상·PDF는 포함되지 않습니다. 내보낸 파일은 기기의 공유 기능을 이용해 이용자가 선택한 저장 위치·전송 대상에 저장됩니다. 운영자에게 전송되지 않습니다. 파일에는 건강·피트니스 정보가 포함되므로, 저장 위치·전송 대상의 관리는 이용자 본인이 해 주십시오. 내보낸 파일의 사본은 기기 내 본 앱의 저장 영역에도 남으며, 탈퇴해도 삭제되지 않습니다. 내보낸 파일로부터 로그인 중인 계정으로 기록을 복원할 수도 있습니다.</li>
 <li><strong>추적·광고 설정</strong>: 추적 허용 여부는 iPhone의 "설정" → "개인정보 보호 및 보안" → "추적"에서 언제든지 변경할 수 있습니다. 광고를 보고 싶지 않은 경우 유료 플랜("광고 제거" 또는 "AI Pro")을 이용해 주십시오.</li>
-<li><strong>AI로의 사진 전송</strong>: "사진으로 입력"을 사용하지 않으면 사진이 AI로 전송되는 일은 없습니다. 전송에 대한 동의를 철회하고 싶은 경우 문의처로 연락해 주십시오. 철회한 후에도 다른 기능은 그대로 이용할 수 있습니다.</li>
+<li><strong>사진, 목소리, 말한 내용의 전송</strong>: "사진으로 입력"을 사용하지 않으면 사진이, "음성으로 입력"을 사용하지 않으면 목소리나 말한 내용이 AI나 Apple의 음성 인식으로 전송되는 일은 없습니다. 전송에 대한 동의를 철회하고 싶은 경우 문의처로 연락해 주십시오. 철회한 후에도 다른 기능은 그대로 이용할 수 있습니다.</li>
 <li><strong>유료 플랜 해지</strong>: 유료 플랜은 App Store 계정 설정에서 언제든지 해지할 수 있습니다. 본 앱에서 탈퇴해도 유료 플랜은 자동으로 해지되지 않으므로 먼저 해지해 주십시오.</li>
 <li><strong>열람 등의 청구</strong>: 보유 개인 데이터의 이용 목적 통지, 열람(개시), 정정·추가·삭제, 이용 정지·소거, 제3자 제공 정지 및 제3자 제공 기록의 열람 청구는 "15. 문의"의 이메일 주소로 접수합니다. 본인임을 확인한 후, 법령에 따라 지체 없이 대응합니다.</li>
 </ul>
@@ -721,7 +757,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <h2>11. 연령 제한과 미성년자의 이용에 대해</h2>
 <p>본 앱은 건강·피트니스에 관한 정보를 취급하는 성질상, <strong>만 13세 미만은 이용할 수 없습니다.</strong> 만 13세 미만인 분은 본 앱에 등록 및 이용을 하지 마십시오.</p>
 <p>만 13세 이상의 미성년자(중학생·고등학생 포함)인 이용자가 본 앱을 이용하는 경우, 보호자의 동의하에 이용해 주십시오.</p>
-<p>미성년 이용자가 "사진으로 입력"을 이용하는 경우에는, 선택한 사진이 Anthropic으로 전송되는 것에 대해서도 보호자의 동의를 얻어 주십시오.</p>
+<p>미성년 이용자가 "사진으로 입력"이나 "음성으로 입력"을 이용하는 경우에는, 선택한 사진이나 말한 내용이 Anthropic으로, 목소리가 Apple로 전송되는 것에 대해서도 보호자의 동의를 얻어 주십시오.</p>
 <p>운영자는 아동 보호와 개인정보 보호에 관하여 적용되는 법령에 따라 미성년 이용자의 정보를 취급합니다.</p>
 <p>운영자는 아동의 성적 착취·학대로 이어지는 콘텐츠(CSAE)를 일절 허용하지 않습니다.</p>
 <p>만일 만 13세 미만인 분의 정보가 등록되어 있는 것이 판명된 경우, 운영자는 해당 정보를 신속히 삭제합니다. 보호자께서 자녀에 관한 정보의 삭제를 희망하시는 경우, 문의처로 연락해 주십시오.</p>
@@ -729,7 +765,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <h2>12. 데이터 보관 기간</h2>
 <p>이용자의 데이터는 계정이 유효한 한 보관됩니다. 이용자가 탈퇴(계정 삭제)를 한 경우, 데이터는 신속히 삭제됩니다.</p>
 <p>문의(설문지·이메일) 내용과 2026년 12월 8일까지의 신규 가입 시 보낸 환영 이메일의 기록(수신 이메일 주소 포함)은 계정과 별도로 보관되므로 탈퇴해도 자동으로 삭제되지 않습니다. 삭제를 희망하시는 경우 문의처로 연락해 주십시오.</p>
-<p>"사진으로 입력"에서 전송한 사진은 운영자에게 남지 않습니다. Anthropic에서의 보관 기간은 "5. 제3자 서비스로의 정보 제공"과 같습니다. 탈퇴해도 Anthropic에서의 삭제가 앞당겨지지는 않습니다.</p>
+<p>"사진으로 입력"에서 전송한 사진과 "음성으로 입력"에서 전송한 목소리나 글자는 운영자에게 남지 않습니다. Anthropic에서의 보관 기간은 "5. 제3자 서비스로의 정보 제공"과 같으며, Apple에서의 취급은 Apple의 규정에 따릅니다. 탈퇴해도 Anthropic이나 Apple에서의 삭제가 앞당겨지지는 않습니다.</p>
 <p>유료 플랜의 구매 기록은 Apple과 RevenueCat이 각자의 규정에 따라 보관합니다. 탈퇴해도 RevenueCat에 있는 구매 기록은 자동으로 삭제되지 않습니다. 삭제를 원하시는 경우 문의처로 연락해 주십시오.</p>
 <hr />
 <h2>13. 본 방침의 변경</h2>
@@ -750,7 +786,7 @@ If you leave a team, or are removed from a team by the administrator, no further
       <section class="policy" data-lang="zh">
 <h1>隐私政策</h1>
 <p><strong>最后更新日期：2026年12月31日</strong></p>
-<p><strong>本次主要变更</strong>：为配合新增由 AI 识别餐食照片的功能“从照片填写”（计划从版本 1.8.1 起，在付费方案“AI Pro”中提供），增加了有关照片处理的说明。</p>
+<p><strong>本次主要变更</strong>：为配合在付费方案“AI Pro”中新增“从照片填写”（由 AI 识别餐食照片的功能）和“语音输入”（由 AI 将所说内容分别填入训练或比赛记录的功能），增加了有关照片、声音和所说内容处理的说明。这两项功能均计划从版本 1.8.1 起提供。</p>
 <p>Athlete Manager（以下简称"本应用"）是由Raiki Tamaki（以下简称"运营者"）提供的、面向田径运动员的训练、营养与身体状况管理应用。本政策说明本应用如何收集、使用、保存和保护用户的信息。使用本应用即视为用户同意本政策的内容。</p>
 <hr />
 <h2>1. 运营者信息</h2>
@@ -789,11 +825,12 @@ If you leave a team, or are removed from a team by the administrator, no further
 <ul>
 <li>附加到训练中的照片、视频和 PDF</li>
 <li>用户在“从照片填写”（由 AI 识别餐食照片的功能）中拍摄或选择的餐食照片。仅用于识别，运营者不会保存</li>
+<li>用户使用“语音输入”（由 AI 将所说内容分别填入训练或比赛记录的功能）时的声音，以及由其转换成的文字。仅用于填写记录，运营者不会保存。填入输入栏的内容，在用户保存后会作为训练记录保存</li>
 </ul>
 <p><strong>AI 功能使用相关信息</strong></p>
 <ul>
 <li>使用记录（使用的日期和时间、所用 AI 的种类、处理的数据量）</li>
-<li>同意将照片发送给 AI 的日期和时间</li>
+<li>同意将照片和所说内容发送给 AI 的日期和时间</li>
 </ul>
 <p><strong>广告与付费方案相关信息</strong></p>
 <ul>
@@ -821,6 +858,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <li>保存用户注册的数据并在设备之间同步</li>
 <li>显示当前位置的天气</li>
 <li>通过 AI 识别餐食照片，并将餐食名称和营养素（PFC）填入输入栏</li>
+<li>将用户所说的内容转换为文字，并通过 AI 分别填入训练或比赛记录的输入栏</li>
 <li>管理 AI 功能的使用次数上限及使用所需的费用</li>
 <li>回应咨询与意见，并将收到的内容用于改进本应用</li>
 <li>在本应用内展示广告，以支付本应用的运营费用（服务器费用等）</li>
@@ -838,17 +876,27 @@ If you leave a team, or are removed from a team by the administrator, no further
 为显示天气，本应用通过运营者的服务器将当前位置的经纬度发送至 OpenWeatherMap。不会发送可识别个人身份的信息。</p>
 <p><strong>Open Food Facts（食品信息检索）</strong>
 使用条形码扫描功能时，本应用将商品的条形码编号发送至 Open Food Facts 以获取食品信息。不会发送姓名或电子邮件地址等个人信息。</p>
-<p><strong>Anthropic（Anthropic, PBC：识别餐食照片）</strong>
-使用付费方案“AI Pro”的“从照片填写”时，本应用会将用户拍摄或选择的餐食照片，经由运营者的服务器（Supabase），发送至美国 Anthropic, PBC 提供的 AI“Claude”，以识别餐食名称并估算营养素（PFC）。</p>
+<p><strong>Anthropic（Anthropic, PBC：识别餐食照片，以及对所说内容进行分类）</strong>
+使用付费方案“AI Pro”的“从照片填写”时，本应用会将用户拍摄或选择的餐食照片，经由运营者的服务器（Supabase），发送至美国 Anthropic, PBC 提供的 AI“Claude”，以识别餐食名称并估算营养素（PFC）。使用“语音输入”时，本应用会以同样的方式，将所说内容转换成的文字发送至“Claude”，以便分别归入训练或比赛记录的各个项目。声音本身不会发送给 Anthropic。</p>
 <ul>
-<li>仅当用户在首次使用时的确认画面中表示同意，并自行拍摄或选择照片时，才会发送照片。</li>
-<li>本应用的显示语言会与照片一并发送。不会发送姓名、电子邮件地址、用户 ID 以及照片中附带的拍摄地点信息。</li>
+<li>仅当用户在首次使用时的确认画面中表示同意，并自行拍摄或选择照片，或自行使用“语音输入”说话时，才会发送照片或所说内容。</li>
+<li>本应用的显示语言会与照片一并发送。本应用不会附带发送姓名、电子邮件地址、用户 ID 以及照片中附带的拍摄地点信息。</li>
 <li>照片中拍到的内容会原样发送。请避免使用拍到人脸、写有姓名的物品等不希望发送的内容的照片。</li>
-<li>运营者不会保存所发送的照片，也不会将其用于广告、统计、研究等识别以外的目的。</li>
-<li>根据 Anthropic 的条款，所发送的照片不会用于训练 AI。</li>
-<li>根据 Anthropic 的规定，发送至该公司的照片和识别结果原则上会在 30 天内自动删除。但如被判定为涉嫌违反该公司的使用政策，照片和识别结果可能保存最长 2 年，判定记录可能保存最长 7 年。如法律要求，则可能在所需期间内保存。</li>
+<li>所说内容会原样转换为文字并发送。请不要说出他人姓名等不希望发送的内容。</li>
+<li>运营者不会保存所发送的照片以及由所说内容转换成的文字（如用户保存了填入输入栏的内容，则会保存该记录），也不会将其用于广告、统计、研究等填写记录以外的目的。</li>
+<li>根据 Anthropic 的条款，所发送的照片和文字不会用于训练 AI。</li>
+<li>根据 Anthropic 的规定，发送至该公司的照片、文字及其结果原则上会在 30 天内自动删除。但如被判定为涉嫌违反该公司的使用政策，照片、文字及其结果可能保存最长 2 年，判定记录可能保存最长 7 年。如法律要求，则可能在所需期间内保存。</li>
 </ul>
 <p>有关 Anthropic 保存期限的详细信息，请参阅<a href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">该公司的说明（英文）</a>。</p>
+<p><strong>Apple（语音识别：将声音转换为文字）</strong>
+使用“语音输入”时，本应用会使用 iPhone 的语音识别功能，将用户的声音转换为文字。为此，声音会发送给 Apple。</p>
+<ul>
+<li>仅当用户在首次使用时的确认画面中表示同意，并在 iPhone 的确认画面中允许使用麦克风和语音识别后，在使用“语音输入”说话期间，才会发送声音。</li>
+<li>本应用向 Apple 传送声音时，不会附带姓名、电子邮件地址或用户 ID。</li>
+<li>运营者不会录制并保存声音，也不会接收声音。</li>
+<li>用户可随时在 iPhone 的“设置”→“隐私与安全性”→“麦克风”和“语音识别”中更改是否允许。</li>
+</ul>
+<p>发送给 Apple 的声音将按照 Apple 的规定处理。详细信息请参阅<a href="https://www.apple.com/legal/privacy/data/zh-cn/ask-siri-dictation/">Apple 的说明</a>。</p>
 <p><strong>Google 表单（Google LLC：受理咨询）</strong>
 本应用内的"意见与咨询"会打开 Google 表单。用户在表单中填写的内容保存在 Google 的服务器上，由运营者查看。</p>
 <p><strong>Google AdMob（Google LLC：广告投放）</strong>
@@ -868,9 +916,9 @@ If you leave a team, or are removed from a team by the administrator, no further
 <hr />
 <h2>6. 数据保存地点与跨境数据传输</h2>
 <p>用户的主要数据（账户信息、个人资料信息、健康与健身信息、AI 功能使用相关信息，以及附加到训练中的照片、视频和 PDF）保存在 Supabase 的东京区域（日本国内）的服务器上。</p>
-<p>但是，本应用使用的部分外部服务（如通过 Apple/Google 进行的认证、通过 OpenWeatherMap 获取天气信息、通过 Google 表单受理咨询等）可能在日本境外运营或处理。使用这些服务时，相关信息可能在境外服务器上处理。各服务按照各自规定的隐私政策及适用法律处理信息。</p>
+<p>但是，本应用使用的部分外部服务（如通过 Apple/Google 进行的认证、通过 Apple 进行的语音识别、通过 OpenWeatherMap 获取天气信息、通过 Google 表单受理咨询等）可能在日本境外运营或处理。使用这些服务时，相关信息可能在境外服务器上处理。各服务按照各自规定的隐私政策及适用法律处理信息。</p>
 <p>与广告投放（Google AdMob）和付费方案管理（RevenueCat）相关的信息，主要在美国的服务器上处理。</p>
-<p>通过“从照片填写”发送的照片和识别结果，保存在 Anthropic 位于美国的服务器上（期限见"5. 向第三方服务提供信息"）。识别处理也可能在美国以外国家的服务器上进行。</p>
+<p>通过“从照片填写”发送的照片、通过“语音输入”发送的文字及其各自的结果，保存在 Anthropic 位于美国的服务器上（期限见"5. 向第三方服务提供信息"）。AI 处理也可能在美国以外国家的服务器上进行。</p>
 <hr />
 <h2>7. 团队功能中的信息共享</h2>
 <p>本应用设有"团队功能"，可让教练或指导者查看运动员的记录。仅在使用此功能时，用户的部分信息会共享给同一团队中的其他用户。如不使用团队功能，用户的信息不会共享给其他用户。</p>
@@ -920,7 +968,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <li><strong>删除（注销）</strong>：通过本应用个人资料页面上的"注销账户"功能，用户可以完全删除账户及相关的所有数据（记录、照片和视频、个人资料信息等）。删除后，数据无法恢复。</li>
 <li><strong>导出（备份）与恢复</strong>：在"更多"标签页的"数据管理"中，用户可以将个人资料、训练、饮食、身体状况、体重等记录导出为文件（JSON 格式）。照片、视频和 PDF 不包含在内。导出的文件通过设备的共享功能，保存到用户选择的保存位置或发送对象。该文件不会发送给运营者。由于文件中包含健康与健身信息，请用户自行管理保存位置和发送对象。导出文件的副本也会保留在设备上本应用的存储区域中，注销账户后也不会被删除。用户也可以从导出的文件将记录恢复到当前登录的账户。</li>
 <li><strong>跟踪与广告设置</strong>：用户可随时在 iPhone 的“设置”→“隐私与安全性”→“跟踪”中更改是否允许跟踪。如不希望看到广告，请使用付费方案（“无广告”或“AI Pro”）。</li>
-<li><strong>向 AI 发送照片</strong>：只要不使用“从照片填写”，照片就不会被发送给 AI。如希望撤回对发送照片的同意，请通过联系方式与我们联系。撤回后，其他功能仍可照常使用。</li>
+<li><strong>照片、声音和所说内容的发送</strong>：只要不使用“从照片填写”，照片就不会被发送给 AI；只要不使用“语音输入”，声音和所说内容就不会被发送给 Apple 的语音识别或 AI。如希望撤回对发送的同意，请通过联系方式与我们联系。撤回后，其他功能仍可照常使用。</li>
 <li><strong>取消付费方案</strong>：用户可随时在 App Store 账户设置中取消付费方案。在本应用中注销账户不会自动取消付费方案，请先取消。</li>
 <li><strong>披露等请求</strong>：关于保有个人数据的使用目的通知、披露、更正・追加・删除、停止使用・消除、停止向第三方提供，以及第三方提供记录的披露请求，请通过"15. 联系方式"中的电子邮件地址提出。运营者在确认为用户本人后，将依照法律及时处理。</li>
 </ul>
@@ -929,7 +977,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <h2>11. 年龄限制与未成年人的使用</h2>
 <p>由于处理健康与健身相关信息的性质，<strong>未满 13 周岁者不得使用本应用。</strong> 未满 13 周岁者请勿注册和使用本应用。</p>
 <p>13 周岁以上的未成年人（包括初中生、高中生）使用本应用时，请在监护人的同意下使用。</p>
-<p>未成年用户使用“从照片填写”时，对于所选照片将被发送至 Anthropic 一事，也请取得监护人的同意。</p>
+<p>未成年用户使用“从照片填写”或“语音输入”时，对于所选照片和所说内容将被发送至 Anthropic，以及声音将被发送至 Apple 一事，也请取得监护人的同意。</p>
 <p>运营者依照有关儿童保护和个人信息保护的适用法律，处理未成年用户的信息。</p>
 <p>运营者绝不容许任何导致儿童性剥削、性虐待的内容（CSAE）。</p>
 <p>万一发现已注册了未满 13 周岁者的信息，运营者将迅速删除该信息。若监护人希望删除有关其子女的信息，请联系联系方式。</p>
@@ -937,7 +985,7 @@ If you leave a team, or are removed from a team by the administrator, no further
 <h2>12. 数据保存期限</h2>
 <p>用户的数据在账户有效期间保存。用户注销（删除账户）后，数据将被迅速删除。</p>
 <p>咨询（表单、电子邮件）的内容，以及2026年12月8日及之前新注册时发送的欢迎邮件的记录（包括收件人的电子邮件地址），与账户分开保存，因此注销账户后不会自动删除。如希望删除，请通过联系方式与我们联系。</p>
-<p>通过“从照片填写”发送的照片不会留存在运营者处。Anthropic 的保存期限见"5. 向第三方服务提供信息"。注销账户不会使 Anthropic 提前删除照片。</p>
+<p>通过“从照片填写”发送的照片，以及通过“语音输入”发送的声音和文字，不会留存在运营者处。Anthropic 的保存期限见"5. 向第三方服务提供信息"，Apple 的处理方式以 Apple 的规定为准。注销账户不会使 Anthropic 或 Apple 提前删除这些内容。</p>
 <p>付费方案的购买记录由 Apple 和 RevenueCat 按照各自的规定保存。注销账户后，RevenueCat 上的购买记录不会被自动删除。如希望删除，请联系联系方式。</p>
 <hr />
 <h2>13. 本政策的变更</h2>
